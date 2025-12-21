@@ -1,278 +1,255 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" id="main-html">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Photowings</title>
-     <link rel="icon" href="favicon.ico" type="New project (4)">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600&display=swap" rel="stylesheet" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photowings | الإبداع الرقمي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --primary-green: #2ecc71; /* أخضر مريح */
+            --neon-green: #39ff14;
+            --bg-black: #0a0a0a;
+            --card-bg: #151515;
+            --soft-white: #f0f0f0;
+            --glass-effect: rgba(46, 204, 113, 0.05);
+        }
+
+        * { transition: all 0.3s ease; }
+
         body {
             margin: 0;
-            font-family: 'Cairo', sans-serif;
-            background-color: #121212;
-            color: white;
-            position: relative;
+            font-family: 'Cairo', 'Poppins', sans-serif;
+            background-color: var(--bg-black);
+            color: var(--soft-white);
             overflow-x: hidden;
         }
-        /* خلفية النقاط البرتقالية المتحركة - كثافة أكبر */
+
+        /* تأثير الخلفية المتدرجة "البقع البيضاء الهادئة" */
         body::before {
             content: "";
             position: fixed;
             top: 0; left: 0;
-            width: 100vw;
-            height: 100vh;
-            background:
-              radial-gradient(circle 2px, rgba(255,165,0,0.3) 100%, transparent 0),
-              radial-gradient(circle 2px, rgba(255,140,0,0.15) 100%, transparent 0);
-            background-size: 25px 25px, 12.5px 12.5px;
-            background-position: 0 0, 6.25px 6.25px;
-            background-repeat: repeat;
-            opacity: 0.3;
-            animation: moveBg 60s linear infinite;
-            pointer-events: none;
+            width: 100%; height: 100%;
+            background: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.02) 0%, transparent 20%),
+                        radial-gradient(circle at 80% 80%, rgba(46, 204, 113, 0.03) 0%, transparent 30%);
             z-index: -1;
-        }
-        @keyframes moveBg {
-            from { background-position: 0 0, 6.25px 6.25px; }
-            to { background-position: 1000px 1000px, 1006.25px 1006.25px; }
         }
 
         header {
-            background: linear-gradient(135deg, #1c1c1c, #0d0d0d);
-            padding: 20px 40px;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(15px);
+            padding: 10px 5%;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border-bottom: 2px solid gold;
-            position: relative;
-            z-index: 10;
+            border-bottom: 1px solid rgba(46, 204, 113, 0.2);
+            position: sticky;
+            top: 0; z-index: 1000;
         }
+
+        .logo-container { display: flex; align-items: center; gap: 15px; }
+        
         header img.logo {
-            max-height: 100px;
-            width: auto;
-            object-fit: contain;
-            filter: none;
-            box-shadow: none;
+            max-height: 55px;
+            filter: drop-shadow(0 0 5px var(--primary-green));
         }
+
         nav a {
-            margin: 0 15px;
-            color: white;
+            margin: 0 12px;
+            color: var(--soft-white);
             text-decoration: none;
-            font-size: 1.1em;
-            transition: color 0.3s ease;
+            font-size: 0.95em;
+            opacity: 0.8;
         }
-        nav a:hover {
-            color: gold;
+
+        nav a:hover { opacity: 1; color: var(--primary-green); }
+
+        /* زر تغيير اللغة */
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--primary-green);
+            color: var(--primary-green);
+            padding: 5px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .lang-btn:hover {
+            background: var(--primary-green);
+            color: black;
         }
 
         .hero {
             text-align: center;
-            padding: 80px 20px 120px;
-            background: url('banner_texture.png') center/cover no-repeat;
-            border-bottom: 2px solid rgba(255,255,255,0.1);
-            color: gold;
-            position: relative;
-            z-index: 5;
+            padding: 100px 20px;
+            animation: fadeIn 1.5s ease;
         }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
         .hero h1 {
-            font-size: 3em;
-            margin-bottom: 10px;
-            font-weight: 700;
-        }
-        .hero p {
-            font-size: 1.3em;
-            color: #ddd;
+            font-size: 3.2em;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(46, 204, 113, 0.3);
         }
 
-        .content-section {
-            padding: 50px 20px;
-            max-width: 1200px;
-            margin: auto;
-            position: relative;
-            z-index: 5;
-        }
+        .hero p { color: #aaa; max-width: 600px; margin: 0 auto; line-height: 1.6; }
 
-        #works {
-            text-align: center;
-        }
-        #works h2 {
-            font-size: 2.8em;
-            margin-bottom: 40px;
-            font-weight: 700;
-        }
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 40px 5%;
         }
+
         .card {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 12px;
-            padding: 20px;
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.03);
+            border-radius: 20px;
+            padding: 10px;
             text-align: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            cursor: pointer;
+            position: relative;
+            overflow: hidden;
         }
+
         .card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 10px 20px rgba(255, 165, 0, 0.6);
+            transform: scale(1.03);
+            border-color: var(--primary-green);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
+
         .card img {
-            max-width: 100%;
-            border-radius: 8px;
-            margin-bottom: 15px;
-            object-fit: cover;
-            height: 200px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-        }
-        .card p {
-            font-size: 1.1em;
-            color: #ffb84d;
+            width: 100%;
+            border-radius: 15px;
+            filter: grayscale(20%);
         }
 
-        .pricing {
-            background: rgba(255, 215, 0, 0.1);
-            border: 2px solid gold;
-            border-radius: 12px;
-            padding: 25px 20px;
-            max-width: 600px;
-            margin: 40px auto;
-            text-align: center;
-            color: #fff8dc;
-        }
-        .pricing h2 {
-            color: gold;
-            font-size: 2.2em;
-            margin-bottom: 15px;
-            font-weight: 700;
-        }
-        .pricing p {
-            font-size: 1.3em;
-            line-height: 1.6;
-            font-weight: 500;
-        }
+        .card:hover img { filter: grayscale(0%); }
 
-        .contact {
-            text-align: center;
-            font-size: 2em;
-            margin: 40px 0;
-        }
-        .contact a {
-            color: gold;
+        .btn-main {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 35px;
+            background: var(--primary-green);
+            color: #000;
             text-decoration: none;
-            font-weight: 600;
-        }
-        .contact a:hover {
-            text-decoration: underline;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
         }
 
-        #about {
-            padding: 60px 20px 80px;
-            max-width: 1000px;
-            margin: 40px auto;
-            color: #fff8dc;
-            font-weight: 500;
-            text-align: center;
-        }
-        #about h2 {
-            font-size: 2.6em;
-            margin-bottom: 30px;
-            font-weight: 700;
-            color: gold;
-        }
-        #about p {
-            font-size: 1.2em;
-            line-height: 1.7;
-            max-width: 900px;
-            margin: 0 auto 15px;
+        .btn-main:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px var(--primary-green);
         }
 
         footer {
+            padding: 50px;
             text-align: center;
-            padding: 20px;
-            background: #0d0d0d;
-            border-top: 2px solid gold;
-            font-size: 0.9em;
-            color: #fff8dc;
+            background: #050505;
+            border-top: 1px solid rgba(46, 204, 113, 0.1);
         }
 
-        .sidebar {
+        /* Sidebar YouTube */
+        .yt-float {
             position: fixed;
-            bottom: 20px;
-            left: 20px;
-            background: rgba(255, 165, 0, 0.2);
-            padding: 15px;
-            border-radius: 10px;
-            z-index: 10;
-        }
-        .sidebar a {
-            color: #ffb84d;
+            bottom: 25px;
+            left: 25px;
+            background: #ff0000;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
             text-decoration: none;
-            font-weight: 600;
+            font-weight: bold;
+            font-size: 0.8em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 100;
         }
-        .sidebar a:hover {
-            text-decoration: underline;
-        }
+
+        [lang="en"] { display: none; } /* إخفاء الإنجليزية افتراضياً */
     </style>
 </head>
 <body>
 
 <header>
-    <img src="New Project (4).png" alt="شعار Photowings" class="logo" />
+    <div class="logo-container">
+        <img src="New Project (7).jpg" alt="Logo" class="logo">
+        <span style="font-weight: bold; color: var(--primary-green);">Photowings</span>
+    </div>
     <nav>
-        <a href="#works">أعمالنا</a>
-        <a href="#about">من نحن</a>
-        <a href="https://www.instagram.com/mdzm1reall/" target="_blank" rel="noopener">للتواصل</a>
+        <a href="#works" class="tr" data-ar="أعمالنا" data-en="Works">أعمالنا</a>
+        <a href="#about" class="tr" data-ar="من نحن" data-en="About">من نحن</a>
+        <button class="lang-btn" onclick="toggleLang()">English</button>
     </nav>
 </header>
 
 <section class="hero">
-    <h1>خيالك سيصبح حقيقة مع تصاميمنا</h1>
-    <p>تصاميم احترافية تلهم جمهورك وتمنح عملك مظهراً فريداً</p>
+    <h1 class="tr" data-ar="حوّل خيالك إلى حقيقة" data-en="Turn Vision Into Reality">حوّل خيالك إلى حقيقة</h1>
+    <p class="tr" data-ar="تصاميم احترافية بلمسة خضراء فريدة، تمنح هويتك الرقمية التميز الذي تستحقه." 
+       data-en="Professional designs with a unique green touch, giving your digital identity the excellence it deserves.">
+       تصاميم احترافية بلمسة خضراء فريدة، تمنح هويتك الرقمية التميز الذي تستحقه.
+    </p>
+    <a href="https://www.instagram.com/mdzm1reall/" target="_blank" class="btn-main tr" data-ar="ابدأ مشروعك الآن" data-en="Start Your Project">ابدأ مشروعك الآن</a>
 </section>
 
-<section id="works" class="content-section">
-    <h2>أعمالنا</h2>
-    <div class="grid">
-        <div class="card">
-            <img src="New_Project_6.jpg" alt="تصميم 1" />
-            <p>تصميم صور مصغرة احترافية</p>
-        </div>
-        <div class="card">
-            <img src="New_Project_9.jpg" alt="تصميم 2" />
-            <p>تصميم صور خاصة لسطح مكتب بكل المقايس</p>
-        </div>
-        <div class="card">
-            <img src="New_Project_10.jpg" alt="تصميم 3" />
-            <p>لوحة تجارية لمشاريعك الخاصة</p>
-        </div>
+<section id="works" class="grid">
+    <div class="card">
+        <img src="New_Project_6.jpg" alt="Design">
+        <p class="tr" data-ar="تصميم مصغر احترافي" data-en="Pro Thumbnail Design">تصميم مصغر احترافي</p>
+    </div>
+    <div class="card">
+        <img src="New_Project_9.jpg" alt="Design">
+        <p class="tr" data-ar="هوية تجارية متكاملة" data-en="Brand Identity">هوية تجارية متكاملة</p>
+    </div>
+    <div class="card">
+        <img src="New_Project_10.jpg" alt="Design">
+        <p class="tr" data-ar="فن بصري إبداعي" data-en="Creative Visual Art">فن بصري إبداعي</p>
     </div>
 </section>
 
-<section class="pricing">
-    <h2>الأسعار</h2>
-    <p>الأسعار تبدأ من <strong>3 إلى 10 دولارات</strong>، وتزداد أو تنقص حسب نوع الطلب وكثرة التفاصيل والوقت المستغرق فيها.</p>
-</section>
-
-<div class="contact">
-    <a href="https://www.instagram.com/mdzm1reall/" target="_blank" rel="noopener">للتواصل</a>
-</div>
-
-<section id="about">
-    <h2>من نحن</h2>
-    <p>تم تأسيس موقع Photowings من قبل MDZM بتاريخ 8/9/2025 ليكون منصة للإبداع والابتكار، حيث ندمج الخيال مع الاحترافية في كل تصميم. على مر الوقت، توسع فريقنا ليشمل مبدعين في مجالات متنوعة من التصميم الرقمي والفن البصري.</p>
-    <p>نسعى دائمًا لتقديم أفضل جودة ممكنة لعملائنا، ونؤمن أن كل فكرة تستحق أن تتحول إلى عمل فني ينبض بالحياة.</p>
+<section id="about" style="padding: 60px 10%; text-align: center;">
+    <h2 style="color: var(--primary-green);" class="tr" data-ar="من نحن؟" data-en="Who Are We?">من نحن؟</h2>
+    <p class="tr" data-ar="تأسس Photowings بواسطة MDZM في 2025 ليضع معايير جديدة في عالم التصميم، حيث نجمع بين قوة اللون الأخضر وهدوء التصميم العصري."
+       data-en="Photowings was founded by MDZM in 2025 to set new standards in the design world, merging the power of green with the calm of modern design.">
+       تأسس Photowings بواسطة MDZM في 2025 ليضع معايير جديدة في عالم التصميم، حيث نجمع بين قوة اللون الأخضر وهدوء التصميم العصري.
+    </p>
 </section>
 
 <footer>
-    <p>© 2025 Photowings - جميع الحقوق محفوظة</p>
+    <p class="tr" data-ar="© 2025 Photowings - جميع الحقوق محفوظة لـ MDZM" data-en="© 2025 Photowings - All Rights Reserved by MDZM">© 2025 Photowings - جميع الحقوق محفوظة لـ MDZM</p>
 </footer>
 
-<div class="sidebar">
-    <a href="https://www.youtube.com/@MDZM" target="_blank" rel="noopener">📺 قناتي على اليوتيوب</a>
-</div>
+<a href="https://www.youtube.com/@MDZM" class="yt-float" target="_blank">
+    <span>📺</span> <span class="tr" data-ar="يوتيوب" data-en="YouTube">يوتيوب</span>
+</a>
+
+<script>
+    function toggleLang() {
+        const html = document.getElementById('main-html');
+        const btn = document.querySelector('.lang-btn');
+        const elements = document.querySelectorAll('.tr');
+        
+        if (html.dir === 'rtl') {
+            html.dir = 'ltr';
+            html.lang = 'en';
+            btn.innerText = 'العربية';
+            elements.forEach(el => el.innerText = el.getAttribute('data-en'));
+        } else {
+            html.dir = 'rtl';
+            html.lang = 'ar';
+            btn.innerText = 'English';
+            elements.forEach(el => el.innerText = el.getAttribute('data-ar'));
+        }
+    }
+</script>
 
 </body>
 </html>
-
