@@ -3,252 +3,257 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Photowings | الإبداع الرقمي</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <title>Photowings | مستقبل التصميم الرقمي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-green: #2ecc71; /* أخضر مريح */
-            --neon-green: #39ff14;
-            --bg-black: #0a0a0a;
-            --card-bg: #151515;
-            --soft-white: #f0f0f0;
-            --glass-effect: rgba(46, 204, 113, 0.05);
+            --primary: #2ecc71; 
+            --primary-glow: rgba(46, 204, 113, 0.4);
+            --bg: #050505;
+            --card-bg: rgba(20, 20, 20, 0.6);
+            --text-main: #ffffff;
+            --text-dim: #a0a0a0;
         }
 
-        * { transition: all 0.3s ease; }
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
 
         body {
-            margin: 0;
-            font-family: 'Cairo', 'Poppins', sans-serif;
-            background-color: var(--bg-black);
-            color: var(--soft-white);
-            overflow-x: hidden;
-        }
-
-        /* تأثير الخلفية المتدرجة "البقع البيضاء الهادئة" */
-        body::before {
-            content: "";
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.02) 0%, transparent 20%),
-                        radial-gradient(circle at 80% 80%, rgba(46, 204, 113, 0.03) 0%, transparent 30%);
-            z-index: -1;
-        }
-
-        header {
-            background: rgba(10, 10, 10, 0.8);
-            backdrop-filter: blur(15px);
-            padding: 10px 5%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid rgba(46, 204, 113, 0.2);
-            position: sticky;
-            top: 0; z-index: 1000;
-        }
-
-        .logo-container { display: flex; align-items: center; gap: 15px; }
-        
-        header img.logo {
-            max-height: 55px;
-            filter: drop-shadow(0 0 5px var(--primary-green));
-        }
-
-        nav a {
-            margin: 0 12px;
-            color: var(--soft-white);
-            text-decoration: none;
-            font-size: 0.95em;
-            opacity: 0.8;
-        }
-
-        nav a:hover { opacity: 1; color: var(--primary-green); }
-
-        /* زر تغيير اللغة */
-        .lang-btn {
-            background: transparent;
-            border: 1px solid var(--primary-green);
-            color: var(--primary-green);
-            padding: 5px 15px;
-            border-radius: 20px;
-            cursor: pointer;
             font-family: 'Cairo', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.7;
         }
 
-        .lang-btn:hover {
-            background: var(--primary-green);
-            color: black;
-        }
-
-        .hero {
-            text-align: center;
-            padding: 100px 20px;
-            animation: fadeIn 1.5s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .hero h1 {
-            font-size: 3.2em;
-            color: var(--primary-green);
-            margin-bottom: 15px;
-            text-shadow: 0 0 20px rgba(46, 204, 113, 0.3);
-        }
-
-        .hero p { color: #aaa; max-width: 600px; margin: 0 auto; line-height: 1.6; }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-            padding: 40px 5%;
-        }
-
-        .card {
-            background: var(--card-bg);
-            border: 1px solid rgba(255,255,255,0.03);
-            border-radius: 20px;
-            padding: 10px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .card:hover {
-            transform: scale(1.03);
-            border-color: var(--primary-green);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-
-        .card img {
-            width: 100%;
-            border-radius: 15px;
-            filter: grayscale(20%);
-        }
-
-        .card:hover img { filter: grayscale(0%); }
-
-        .btn-main {
-            display: inline-block;
-            margin-top: 30px;
-            padding: 12px 35px;
-            background: var(--primary-green);
-            color: #000;
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: bold;
-            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
-        }
-
-        .btn-main:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px var(--primary-green);
-        }
-
-        footer {
-            padding: 50px;
-            text-align: center;
-            background: #050505;
-            border-top: 1px solid rgba(46, 204, 113, 0.1);
-        }
-
-        /* Sidebar YouTube */
-        .yt-float {
+        /* بقع ضوئية سينمائية خلف الكود */
+        .bg-glow {
             position: fixed;
-            bottom: 25px;
-            left: 25px;
-            background: #ff0000;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 0.8em;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            z-index: 100;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 10% 10%, rgba(255,255,255,0.03) 0%, transparent 30%),
+                radial-gradient(circle at 90% 90%, rgba(46, 204, 113, 0.05) 0%, transparent 40%);
         }
 
-        [lang="en"] { display: none; } /* إخفاء الإنجليزية افتراضياً */
+        /* الهيدر الزجاجي */
+        header {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            z-index: 1000;
+        }
+
+        .logo-wrap { display: flex; align-items: center; gap: 15px; }
+        .logo-wrap img { 
+            max-height: 50px; 
+            border-radius: 8px;
+            /* كود لإزالة الحدود السوداء بصرياً ودمجها */
+            mix-blend-mode: screen; 
+            filter: drop-shadow(0 0 10px var(--primary-glow));
+        }
+
+        nav a { color: var(--text-dim); text-decoration: none; margin: 0 15px; font-weight: 600; font-size: 0.9rem; transition: 0.3s; }
+        nav a:hover { color: var(--primary); transform: translateY(-2px); }
+
+        /* قسم الهيرو الخرافي */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background: radial-gradient(circle at center, rgba(46, 204, 113, 0.05) 0%, transparent 70%);
+        }
+
+        .hero h1 { 
+            font-size: clamp(2.5rem, 8vw, 5rem); 
+            font-weight: 900; 
+            line-height: 1.1;
+            background: linear-gradient(to bottom, #fff 30%, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 25px;
+        }
+
+        .hero p { color: var(--text-dim); max-width: 800px; font-size: 1.2rem; margin-bottom: 40px; }
+
+        .btn-group { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+        .btn-p { 
+            padding: 15px 40px; background: var(--primary); color: #000; 
+            border-radius: 50px; font-weight: 800; text-decoration: none;
+            box-shadow: 0 15px 30px var(--primary-glow);
+        }
+        .btn-s { 
+            padding: 15px 40px; border: 1px solid #444; color: #fff; 
+            border-radius: 50px; text-decoration: none; 
+        }
+
+        /* قسم المميزات - لماذا نحن؟ */
+        .features { padding: 100px 8%; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .f-card { 
+            padding: 40px; background: var(--card-bg); border-radius: 30px; 
+            border: 1px solid rgba(255,255,255,0.05); transition: 0.5s;
+        }
+        .f-card:hover { border-color: var(--primary); transform: translateY(-10px); background: rgba(46, 204, 113, 0.02); }
+        .f-card i { font-size: 2rem; color: var(--primary); display: block; margin-bottom: 20px; }
+
+        /* معرض الأعمال المطور */
+        .portfolio { padding: 100px 8%; }
+        .p-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px; }
+        .p-item { 
+            position: relative; border-radius: 25px; overflow: hidden; 
+            cursor: pointer; background: #111;
+        }
+        .p-item img { width: 100%; transition: 0.7s; opacity: 0.8; }
+        .p-item:hover img { transform: scale(1.1); opacity: 1; }
+        .p-info { 
+            position: absolute; bottom: 0; left: 0; width: 100%; padding: 30px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+        }
+
+        /* قسم الإحصائيات */
+        .stats { background: var(--primary); color: #000; padding: 60px 8%; display: flex; justify-content: space-around; flex-wrap: wrap; text-align: center; }
+        .stat-item h2 { font-size: 3rem; font-weight: 900; }
+
+        .lang-switch { background: transparent; border: 1px solid #444; color: #fff; padding: 8px 20px; border-radius: 20px; cursor: pointer; }
+
+        footer { padding: 80px 8%; background: #020202; border-top: 1px solid #111; text-align: center; }
+        
+        /* انيميشن الظهور */
+        .reveal { opacity: 0; transform: translateY(40px); transition: 1s all ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            header { padding: 15px 5%; }
+            .hero h1 { font-size: 2.8rem; }
+        }
     </style>
 </head>
 <body>
 
+<div class="bg-glow"></div>
+
 <header>
-    <div class="logo-container">
-        <img src="New Project (7).jpg" alt="Logo" class="logo">
-        <span style="font-weight: bold; color: var(--primary-green);">Photowings</span>
+    <div class="logo-wrap">
+        <img src="New Project (7).jpg" alt="Logo">
+        <span style="font-weight: 900; letter-spacing: 2px;">PHOTOWINGS</span>
     </div>
     <nav>
-        <a href="#works" class="tr" data-ar="أعمالنا" data-en="Works">أعمالنا</a>
-        <a href="#about" class="tr" data-ar="من نحن" data-en="About">من نحن</a>
-        <button class="lang-btn" onclick="toggleLang()">English</button>
+        <a href="#services" class="tr" data-ar="خدماتنا" data-en="Services">خدماتنا</a>
+        <a href="#portfolio" class="tr" data-ar="أعمالنا" data-en="Works">أعمالنا</a>
+        <button class="lang-switch" onclick="toggleLang()">English</button>
     </nav>
 </header>
 
 <section class="hero">
-    <h1 class="tr" data-ar="حوّل خيالك إلى حقيقة" data-en="Turn Vision Into Reality">حوّل خيالك إلى حقيقة</h1>
-    <p class="tr" data-ar="تصاميم احترافية بلمسة خضراء فريدة، تمنح هويتك الرقمية التميز الذي تستحقه." 
-       data-en="Professional designs with a unique green touch, giving your digital identity the excellence it deserves.">
-       تصاميم احترافية بلمسة خضراء فريدة، تمنح هويتك الرقمية التميز الذي تستحقه.
+    <h1 class="reveal tr" data-ar="نصنع بصمتك الإبداعية" data-en="Crafting Your Creative Edge">نصنع بصمتك الإبداعية</h1>
+    <p class="reveal tr" data-ar="في Photowings، لا نصمم صوراً فحسب، بل نبني هويات بصرية تروي قصة نجاحك وتجذب جمهورك من النظرة الأولى." 
+       data-en="At Photowings, we don't just design images; we build visual identities that tell your success story and captivate your audience.">
+       في Photowings، لا نصمم صوراً فحسب، بل نبني هويات بصرية تروي قصة نجاحك وتجذب جمهورك من النظرة الأولى.
     </p>
-    <a href="https://www.instagram.com/mdzm1reall/" target="_blank" class="btn-main tr" data-ar="ابدأ مشروعك الآن" data-en="Start Your Project">ابدأ مشروعك الآن</a>
-</section>
-
-<section id="works" class="grid">
-    <div class="card">
-        <img src="New_Project_6.jpg" alt="Design">
-        <p class="tr" data-ar="تصميم مصغر احترافي" data-en="Pro Thumbnail Design">تصميم مصغر احترافي</p>
-    </div>
-    <div class="card">
-        <img src="New_Project_9.jpg" alt="Design">
-        <p class="tr" data-ar="هوية تجارية متكاملة" data-en="Brand Identity">هوية تجارية متكاملة</p>
-    </div>
-    <div class="card">
-        <img src="New_Project_10.jpg" alt="Design">
-        <p class="tr" data-ar="فن بصري إبداعي" data-en="Creative Visual Art">فن بصري إبداعي</p>
+    <div class="btn-group reveal">
+        <a href="https://www.instagram.com/mdzm1reall/" class="btn-p tr" data-ar="ابدأ رحلتك معنا" data-en="Start Your Journey">ابدأ رحلتك معنا</a>
+        <a href="#portfolio" class="btn-s tr" data-ar="رؤية المعرض" data-en="View Gallery">رؤية المعرض</a>
     </div>
 </section>
 
-<section id="about" style="padding: 60px 10%; text-align: center;">
-    <h2 style="color: var(--primary-green);" class="tr" data-ar="من نحن؟" data-en="Who Are We?">من نحن؟</h2>
-    <p class="tr" data-ar="تأسس Photowings بواسطة MDZM في 2025 ليضع معايير جديدة في عالم التصميم، حيث نجمع بين قوة اللون الأخضر وهدوء التصميم العصري."
-       data-en="Photowings was founded by MDZM in 2025 to set new standards in the design world, merging the power of green with the calm of modern design.">
-       تأسس Photowings بواسطة MDZM في 2025 ليضع معايير جديدة في عالم التصميم، حيث نجمع بين قوة اللون الأخضر وهدوء التصميم العصري.
+<section class="stats">
+    <div class="stat-item"><h2>+500</h2><p class="tr" data-ar="عميل راضٍ" data-en="Happy Clients">عميل راضٍ</p></div>
+    <div class="stat-item"><h2>+1.2k</h2><p class="tr" data-ar="تصميم مكتمل" data-en="Projects Done">تصميم مكتمل</p></div>
+    <div class="stat-item"><h2>24/7</h2><p class="tr" data-ar="دعم فني" data-en="Support">دعم فني</p></div>
+</section>
+
+<section id="services" class="features container">
+    <div class="f-card reveal">
+        <span style="font-size: 40px;">🎨</span>
+        <h3 class="tr" data-ar="هوية بصرية كاملة" data-en="Brand Identity">هوية بصرية كاملة</h3>
+        <p class="tr" data-ar="تصميم شعارات، خطوط، وألوان تعبر عن روح مشروعك." data-en="Logos, fonts, and colors that represent your soul.">تصميم شعارات، خطوط، وألوان تعبر عن روح مشروعك.</p>
+    </div>
+    <div class="f-card reveal" style="border-color: var(--primary);">
+        <span style="font-size: 40px;">🎬</span>
+        <h3 class="tr" data-ar="تصاميم يوتيوب" data-en="YouTube Designs">تصاميم يوتيوب</h3>
+        <p class="tr" data-ar="صور مصغرة (Thumbnails) ترفع نسبة النقر والمشاهدات." data-en="High CTR thumbnails that boost your views.">صور مصغرة (Thumbnails) ترفع نسبة النقر والمشاهدات.</p>
+    </div>
+    <div class="f-card reveal">
+        <span style="font-size: 40px;">🚀</span>
+        <h3 class="tr" data-ar="إعلانات السوشيال" data-en="Social Media">إعلانات السوشيال</h3>
+        <p class="tr" data-ar="بوستات احترافية تزيد من تفاعل جمهورك." data-en="Professional posts that increase engagement.">بوستات احترافية تزيد من تفاعل جمهورك.</p>
+    </div>
+</section>
+
+<section id="portfolio" class="portfolio">
+    <h2 class="reveal tr" style="text-align:center; font-size: 3rem; margin-bottom: 50px;" data-ar="معرض الإبداع" data-en="Masterpieces">معرض الإبداع</h2>
+    <div class="p-grid">
+        <div class="p-item reveal">
+            <img src="New_Project_6.jpg" alt="Work">
+            <div class="p-info"><h3>Thumbnail Concept</h3></div>
+        </div>
+        <div class="p-item reveal">
+            <img src="New_Project_9.jpg" alt="Work">
+            <div class="p-info"><h3>Brand Identity</h3></div>
+        </div>
+        <div class="p-item reveal">
+            <img src="New_Project_10.jpg" alt="Work">
+            <div class="p-info"><h3>Creative Art</h3></div>
+        </div>
+        </div>
+</section>
+
+<section style="padding: 100px 8%; text-align: center; background: rgba(255,255,255,0.02);">
+    <h2 class="reveal tr" data-ar="لماذا تختار Photowings؟" data-en="Why Photowings?">لماذا تختار Photowings؟</h2>
+    <p class="reveal tr" style="max-width: 900px; margin: 30px auto;" data-ar="نحن لا نبيع تصاميم، نحن نبيع حلولاً بصرية. نستخدم أحدث تقنيات الذكاء الاصطناعي مع اللمسة البشرية الإبداعية لنضمن لك نتيجة لا يمكن تقليدها. السرعة، الجودة، والابتكار هي أعمدة عملنا."
+       data-en="We don't sell designs; we sell visual solutions. Using latest AI tech with a creative human touch to ensure unique results. Speed, quality, and innovation are our pillars.">
+       نحن لا نبيع تصاميم، نحن نبيع حلولاً بصرية. نستخدم أحدث تقنيات الذكاء الاصطناعي مع اللمسة البشرية الإبداعية لنضمن لك نتيجة لا يمكن تقليدها. السرعة، الجودة، والابتكار هي أعمدة عملنا.
     </p>
 </section>
 
 <footer>
-    <p class="tr" data-ar="© 2025 Photowings - جميع الحقوق محفوظة لـ MDZM" data-en="© 2025 Photowings - All Rights Reserved by MDZM">© 2025 Photowings - جميع الحقوق محفوظة لـ MDZM</p>
+    <div class="logo-wrap" style="justify-content: center; margin-bottom: 30px;">
+        <img src="New Project (7).jpg" alt="Logo">
+    </div>
+    <div style="margin-bottom: 20px;">
+        <a href="https://www.instagram.com/mdzm1reall/" style="color:white; margin: 0 10px;">Instagram</a>
+        <a href="https://www.youtube.com/@MDZM" style="color:white; margin: 0 10px;">YouTube</a>
+    </div>
+    <p>© 2025 PHOTOWINGS - Developed by MDZM with ❤️</p>
 </footer>
 
-<a href="https://www.youtube.com/@MDZM" class="yt-float" target="_blank">
-    <span>📺</span> <span class="tr" data-ar="يوتيوب" data-en="YouTube">يوتيوب</span>
-</a>
-
 <script>
+    // تغيير اللغة باحترافية
     function toggleLang() {
         const html = document.getElementById('main-html');
-        const btn = document.querySelector('.lang-btn');
-        const elements = document.querySelectorAll('.tr');
+        const isAr = html.dir === 'rtl';
+        html.dir = isAr ? 'ltr' : 'rtl';
+        html.lang = isAr ? 'en' : 'ar';
+        document.querySelector('.lang-switch').innerText = isAr ? 'العربية' : 'English';
         
-        if (html.dir === 'rtl') {
-            html.dir = 'ltr';
-            html.lang = 'en';
-            btn.innerText = 'العربية';
-            elements.forEach(el => el.innerText = el.getAttribute('data-en'));
-        } else {
-            html.dir = 'rtl';
-            html.lang = 'ar';
-            btn.innerText = 'English';
-            elements.forEach(el => el.innerText = el.getAttribute('data-ar'));
+        document.querySelectorAll('.tr').forEach(el => {
+            el.innerText = isAr ? el.getAttribute('data-en') : el.getAttribute('data-ar');
+        });
+    }
+
+    // انيميشن التمرير
+    function reveal() {
+        var reveals = document.querySelectorAll(".reveal");
+        for (var i = 0; i < reveals.length; i++) {
+            var windowHeight = window.innerHeight;
+            var elementTop = reveals[i].getBoundingClientRect().top;
+            var elementVisible = 150;
+            if (elementTop < windowHeight - elementVisible) {
+                reveals[i].classList.add("active");
+            }
         }
     }
+    window.addEventListener("scroll", reveal);
+    reveal(); 
 </script>
 
 </body>
