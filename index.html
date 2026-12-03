@@ -1,233 +1,236 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" id="main-html">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Photowings | المرجع الأول للتصميم الإبداعي</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --neon-green: #2ecc71; 
-            --dark-space: #050505;
-            --glass: rgba(255, 255, 255, 0.03);
-            --soft-white: #f5f5f5;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
-
-        body {
-            font-family: 'Cairo', sans-serif;
-            background-color: var(--dark-space);
-            color: var(--soft-white);
-            overflow-x: hidden;
-            line-height: 1.8;
-        }
-
-        /* بقع الضوء المريحة للعين */
-        .glow-overlay {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            z-index: -1;
-            background: 
-                radial-gradient(circle at 5% 5%, rgba(255,255,255,0.02) 0%, transparent 25%),
-                radial-gradient(circle at 95% 95%, rgba(46, 204, 113, 0.04) 0%, transparent 35%);
-        }
-
-        header {
-            position: fixed;
-            top: 0; width: 100%;
-            padding: 20px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(5, 5, 5, 0.85);
-            backdrop-filter: blur(25px);
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-            z-index: 1000;
-        }
-
-        .logo-box { display: flex; align-items: center; gap: 12px; }
-        .logo-box img { 
-            max-height: 55px; 
-            border-radius: 12px;
-            mix-blend-mode: lighten; /* لدمج اللوجو مع الخلفية وإزالة السواد */
-            filter: drop-shadow(0 0 8px rgba(46, 204, 113, 0.5));
-        }
-
-        nav a { color: #aaa; text-decoration: none; margin: 0 15px; font-weight: 700; font-size: 0.9rem; transition: 0.4s; }
-        nav a:hover { color: var(--neon-green); text-shadow: 0 0 10px var(--neon-green); }
-
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 80px 10%;
-        }
-
-        .hero h1 { 
-            font-size: clamp(2.5rem, 7vw, 5.5rem); 
-            font-weight: 900; 
-            background: linear-gradient(180deg, #fff 40%, var(--neon-green));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 30px;
-            letter-spacing: -2px;
-        }
-
-        .hero p { color: #888; max-width: 800px; font-size: 1.3rem; margin-bottom: 45px; }
-
-        .btn-main { 
-            padding: 18px 45px; background: var(--neon-green); color: #000; 
-            border-radius: 100px; font-weight: 900; text-decoration: none;
-            box-shadow: 0 20px 40px rgba(46, 204, 113, 0.25);
-            transition: 0.4s;
-        }
-        .btn-main:hover { transform: scale(1.05) translateY(-5px); box-shadow: 0 25px 50px rgba(46, 204, 113, 0.4); }
-
-        /* معرض الأعمال مع الصور الجديدة */
-        .portfolio { padding: 120px 8%; }
-        .p-grid { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
-            gap: 40px; 
-        }
-        .p-card { 
-            background: var(--glass); 
-            border-radius: 35px; 
-            padding: 20px; 
-            border: 1px solid rgba(255,255,255,0.05);
-            transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-        }
-        .p-card:hover { 
-            transform: translateY(-15px); 
-            border-color: var(--neon-green);
-            background: rgba(46, 204, 113, 0.02);
-        }
-        .p-card img { width: 100%; border-radius: 25px; margin-bottom: 20px; filter: contrast(1.1); }
-
-        .stats-bar { 
-            background: var(--neon-green); 
-            padding: 50px 0; 
-            display: flex; 
-            justify-content: space-around; 
-            color: #000; 
-            font-weight: 900;
-        }
-
-        .lang-toggle {
-            background: transparent; border: 1.5px solid #333; color: #fff;
-            padding: 8px 25px; border-radius: 50px; cursor: pointer; font-weight: 700;
-        }
-
-        footer { padding: 100px 8% 50px; background: #020202; text-align: center; border-top: 1px solid #111; }
-
-        .reveal { opacity: 0; transform: translateY(50px); transition: 1.2s all ease; }
-        .active { opacity: 1; transform: translateY(0); }
-
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photowings | تصميم إبداعي لا يُنسى</title>
+<meta name="description" content="Photowings: شعارات، هويات بصرية، تصاميم يوتيوب وفن رقمي. نصمم ما لا يمكن نسيانه.">
+<meta name="theme-color" content="#0E0E10">
+<meta property="og:title" content="Photowings">
+<meta property="og:description" content="نصمم ما لا يمكن نسيانه.">
+<meta property="og:image" content="https://mdzm1rell.github.io/photowings/New_Project_6.jpg">
+<link rel="icon" href="New Project (7).jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E0E10;--bg2:#151518;--line:#26262c;--tx:#f4f4f6;--mu:#9a9aa5;--a:#8b5cf6;--b:#22d3ee;--r:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--tx);font-family:'Cairo','Space Grotesk',system-ui,sans-serif;line-height:1.7;overflow-x:hidden}
+html[lang=en] body{font-family:'Space Grotesk','Cairo',sans-serif}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(1120px,92%);margin:auto}
+.glow{position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(600px circle at var(--x,50%) var(--y,20%),rgba(139,92,246,.14),transparent 60%)}
+/* nav */
+header{position:fixed;top:14px;inset-inline:0;z-index:50}
+nav{width:min(1120px,92%);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 14px 10px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(14,14,16,.72);backdrop-filter:blur(14px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.5px;font-family:'Space Grotesk'}
+.logo img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.links{display:flex;gap:4px}
+.links a{padding:6px 14px;border-radius:999px;color:var(--mu);font-size:.92rem;transition:.2s}
+.links a i{font-style:normal;font-family:'Space Grotesk';font-size:.7rem;opacity:.5;margin-inline-end:6px}
+.links a:hover{color:var(--tx);background:#ffffff0d}
+.nr{display:flex;gap:8px;align-items:center}
+.lang{border:1px solid var(--line);background:none;color:var(--tx);padding:6px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:.85rem}
+.lang:hover{border-color:var(--a)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:999px;font-weight:700;background:linear-gradient(135deg,var(--a),var(--b));color:#0b0b0e;transition:.25s;border:0;cursor:pointer;font-family:inherit;font-size:1rem}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px var(--a)}
+.btn.ghost{background:none;color:var(--tx);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--b);box-shadow:none}
+/* hero */
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:130px 0 70px}
+.pill{display:inline-flex;gap:10px;align-items:center;border:1px solid var(--line);background:var(--bg2);padding:6px 16px;border-radius:999px;font-size:.85rem;color:var(--mu)}
+.pill b{color:var(--b);font-family:'Space Grotesk'}
+.dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 10px #4ade80;animation:p 2s infinite}
+@keyframes p{50%{opacity:.35}}
+h1{font-size:clamp(2.6rem,8vw,5.8rem);line-height:1.1;font-weight:900;margin:26px 0 18px;letter-spacing:-1px}
+.grad{background:linear-gradient(135deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mu);font-size:1.15rem;max-width:620px;margin:0 auto 34px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.tags{display:flex;gap:26px;justify-content:center;margin-top:42px;color:var(--mu);font-size:.92rem;flex-wrap:wrap}
+.tags span::before{content:"✦ ";color:var(--a)}
+/* sections */
+section{padding:96px 0}
+.eyebrow{font-family:'Space Grotesk';color:var(--b);font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+h2{font-size:clamp(1.9rem,4.5vw,3rem);font-weight:900;line-height:1.2;margin:8px 0 14px}
+.sub{color:var(--mu);max-width:560px;margin-bottom:44px}
+/* gallery */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.card{position:relative;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg2);cursor:zoom-in;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:var(--a)}
+.card img{aspect-ratio:16/10;width:100%;object-fit:cover;transition:.5s}
+.card:hover img{transform:scale(1.06)}
+.card div{padding:18px 20px}
+.card h3{font-size:1.1rem}
+.card p{color:var(--mu);font-size:.9rem}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;margin-top:60px}
+.stat{border:1px solid var(--line);border-radius:var(--r);padding:26px;text-align:center;background:var(--bg2)}
+.stat b{display:block;font-size:2.6rem;font-family:'Space Grotesk';font-weight:700}
+.stat span{color:var(--mu)}
+/* features */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.f{border:1px solid var(--line);border-radius:var(--r);padding:26px;background:var(--bg2);transition:.3s}
+.f:hover{border-color:var(--b);transform:translateY(-4px)}
+.f em{font-style:normal;font-size:1.7rem;display:block;margin-bottom:10px}
+.f h3{margin-bottom:4px}
+.f p{color:var(--mu);font-size:.93rem}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:s}
+.step{padding:26px;border-inline-start:2px solid var(--a);background:linear-gradient(90deg,var(--bg2),transparent)}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:'Space Grotesk';color:var(--b);font-size:.9rem}
+.step h3{margin:4px 0}
+.step p{color:var(--mu);font-size:.92rem}
+/* faq */
+details{border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px;background:var(--bg2)}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--b);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mu);margin-top:10px}
+/* contact */
+.box{text-align:center;border:1px solid var(--line);border-radius:32px;padding:72px 24px;background:radial-gradient(500px circle at 50% 0,rgba(34,211,238,.13),transparent 70%),var(--bg2)}
+.box p{color:var(--mu);max-width:520px;margin:0 auto 30px}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mu);font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer nav{all:unset;display:flex;gap:18px}
+footer a:hover{color:var(--tx)}
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:100;cursor:zoom-out;padding:20px}
+#lb.on{display:grid}
+#lb img{max-height:90vh;border-radius:14px}
+.rv{opacity:0;transform:translateY(26px);transition:.7s}
+.rv.in{opacity:1;transform:none}
+@media(max-width:820px){.links{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
 </head>
 <body>
+<div class="glow"></div>
 
-<div class="glow-overlay"></div>
+<header><nav>
+  <a href="#home" class="logo"><img src="New Project (7).jpg" alt="Photowings logo">PHOTOWINGS</a>
+  <div class="links">
+    <a href="#home"><i>01</i><span data-en="Home">الرئيسية</span></a>
+    <a href="#portfolio"><i>02</i><span data-en="Work">المعرض</span></a>
+    <a href="#services"><i>03</i><span data-en="Services">الخدمات</span></a>
+    <a href="#process"><i>04</i><span data-en="Process">آلية العمل</span></a>
+    <a href="#faq"><i>05</i><span data-en="FAQ">أسئلة</span></a>
+  </div>
+  <div class="nr">
+    <button class="lang" id="lang">English</button>
+    <a class="btn" href="https://www.instagram.com/mdzm1reall/" target="_blank" rel="noopener" data-en="Contact">تواصل</a>
+  </div>
+</nav></header>
 
-<header>
-    <div class="logo-box">
-        <img src="New Project (7).jpg" alt="Photowings Logo">
-        <span style="font-weight: 900; font-size: 1.4rem; color: #fff;">PHOTOWINGS</span>
-    </div>
-    <nav>
-        <a href="#portfolio" class="tr" data-ar="المعرض" data-en="Gallery">المعرض</a>
-        <a href="https://www.instagram.com/mdzm1reall/" target="_blank" class="tr" data-ar="تواصل" data-en="Contact">تواصل</a>
-        <button class="lang-toggle" onclick="toggleLang()">English</button>
-    </nav>
-</header>
+<main>
+<section class="hero" id="home"><div class="wrap">
+  <span class="pill"><span class="dot"></span><span data-en="Open for new projects">متاح لمشاريع جديدة</span> <b>2026</b></span>
+  <h1><span data-en="We design what">نصمم ما</span><br><span class="grad" data-en="can't be forgotten">لا يمكن نسيانه</span></h1>
+  <p data-en="At Photowings we blend art with technology to craft unique visuals. From logos to full brand identities, we make your project stand out.">نحن في Photowings ندمج الفن بالتكنولوجيا لخلق تجارب بصرية فريدة. من الشعارات إلى الهويات البصرية الكاملة، نحن هنا لنجعل مشروعك يتصدر المشهد.</p>
+  <div class="cta">
+    <a class="btn" href="#portfolio" data-en="Explore our work">استكشف إبداعاتنا</a>
+    <a class="btn ghost" href="https://www.instagram.com/mdzm1reall/" target="_blank" rel="noopener" data-en="Start a project">ابدأ مشروعك</a>
+  </div>
+  <div class="tags">
+    <span data-en="Fast delivery">تسليم سريع</span>
+    <span data-en="Unlimited ideas">أفكار بلا حدود</span>
+    <span data-en="Free revisions">تعديلات مجانية</span>
+    <span data-en="Original designs">تصاميم أصلية</span>
+  </div>
+</div></section>
 
-<section class="hero">
-    <h1 class="reveal tr" data-ar="نصمم ما لا يمكن نسيانه" data-en="Designing The Unforgettable">نصمم ما لا يمكن نسيانه</h1>
-    <p class="reveal tr" data-ar="نحن في Photowings ندمج الفن بالتكنولوجيا لخلق تجارب بصرية فريدة. من الشعارات إلى الهويات البصرية الكاملة، نحن هنا لنجعل مشروعك يتصدر المشهد." 
-       data-en="At Photowings, we merge art with technology to create unique visual experiences. From logos to full identities, we make your project stand out.">
-       نحن في Photowings ندمج الفن بالتكنولوجيا لخلق تجارب بصرية فريدة. من الشعارات إلى الهويات البصرية الكاملة، نحن هنا لنجعل مشروعك يتصدر المشهد.
-    </p>
-    <a href="#portfolio" class="btn-main tr reveal" data-ar="استكشف إبداعاتنا" data-en="Explore Our Creations">استكشف إبداعاتنا</a>
-</section>
+<section id="portfolio"><div class="wrap">
+  <span class="eyebrow">02 — Portfolio</span>
+  <h2 data-en="Creativity lab">مختبر الإبداع</h2>
+  <p class="sub" data-en="A selection of recent work. Tap any piece to view it larger.">مختارات من أحدث أعمالنا. اضغط على أي عمل لعرضه بحجم أكبر.</p>
+  <div class="grid">
+    <div class="card rv"><img src="New_Project_6.jpg" alt="تصميم يوتيوب احترافي" loading="lazy"><div><h3 data-en="Pro YouTube design">تصميم يوتيوب احترافي</h3><p data-en="Grab attention from the first second">جذب الانتباه من الثانية الأولى</p></div></div>
+    <div class="card rv"><img src="New_Project_9.jpg" alt="هوية بصرية متكاملة" loading="lazy"><div><h3 data-en="Complete brand identity">هوية بصرية متكاملة</h3><p data-en="Colors that tell your story">ألوان تروي قصة مشروعك</p></div></div>
+    <div class="card rv"><img src="New_Project_10.jpg" alt="فن تجريدي رقمي" loading="lazy"><div><h3 data-en="Digital abstract art">فن تجريدي رقمي</h3><p data-en="Imagination meets reality">دمج الخيال بالواقع</p></div></div>
+  </div>
+  <div class="stats">
+    <div class="stat rv"><b>+1200</b><span data-en="Artworks">عمل فني</span></div>
+    <div class="stat rv"><b>100%</b><span data-en="Pure creativity">إبداع خالص</span></div>
+    <div class="stat rv"><b>24h</b><span data-en="Average first draft">متوسط المسودة الأولى</span></div>
+  </div>
+</div></section>
 
-<section class="stats-bar">
-    <div><h2 style="font-size: 3rem;">+1200</h2><p class="tr" data-ar="عمل فني" data-en="Artworks">عمل فني</p></div>
-    <div><h2 style="font-size: 3rem;">100%</h2><p class="tr" data-ar="إبداع خالص" data-en="Pure Creativity">إبداع خالص</p></div>
-    <div><h2 style="font-size: 3rem;">2025</h2><p class="tr" data-ar="رؤية المستقبل" data-en="Future Vision">رؤية المستقبل</p></div>
-</section>
+<section id="services"><div class="wrap">
+  <span class="eyebrow">03 — Services</span>
+  <h2 data-en="Everything your brand needs">كل ما تحتاجه علامتك</h2>
+  <p class="sub" data-en="One designer, a full visual toolkit.">مصمم واحد، وحقيبة بصرية متكاملة.</p>
+  <div class="fgrid">
+    <div class="f rv"><em>✦</em><h3 data-en="Logos">الشعارات</h3><p data-en="Simple, memorable marks that work everywhere.">شعارات بسيطة لا تُنسى وتعمل في كل مكان.</p></div>
+    <div class="f rv"><em>◐</em><h3 data-en="Brand identity">الهوية البصرية</h3><p data-en="Colors, type and guidelines that stay consistent.">ألوان وخطوط ودليل استخدام يحافظ على الاتساق.</p></div>
+    <div class="f rv"><em>▶</em><h3 data-en="YouTube thumbnails">تصاميم يوتيوب</h3><p data-en="Thumbnails and banners built to boost clicks.">صور مصغرة وأغلفة مصممة لرفع نسبة النقر.</p></div>
+    <div class="f rv"><em>❖</em><h3 data-en="Digital art">فن رقمي</h3><p data-en="Custom abstract and creative artwork.">أعمال تجريدية وإبداعية حسب الطلب.</p></div>
+  </div>
+</div></section>
 
-<section id="portfolio" class="portfolio">
-    <h2 class="reveal tr" style="text-align:center; font-size: 3.5rem; margin-bottom: 70px;" data-ar="مختبر الإبداع" data-en="Creative Lab">مختبر الإبداع</h2>
-    <div class="p-grid">
-        <div class="p-card reveal">
-            <img src="New_Project_6.jpg" alt="Creative Design 1">
-            <h3 class="tr" data-ar="تصميم يوتيوب احترافي" data-en="Pro YouTube Design">تصميم يوتيوب احترافي</h3>
-            <p style="color:#777; font-size: 0.9rem;" class="tr" data-ar="جذب الانتباه من الثانية الأولى" data-en="Catching attention from second one">جذب الانتباه من الثانية الأولى</p>
-        </div>
-        <div class="p-card reveal">
-            <img src="New_Project_9.jpg" alt="Creative Design 2">
-            <h3 class="tr" data-ar="هوية بصرية متكاملة" data-en="Brand Identity">هوية بصرية متكاملة</h3>
-            <p style="color:#777; font-size: 0.9rem;" class="tr" data-ar="ألوان تروي قصة مشروعك" data-en="Colors telling your brand story">ألوان تروي قصة مشروعك</p>
-        </div>
-        <div class="p-card reveal">
-            <img src="New_Project_10.jpg" alt="Creative Design 3">
-            <h3 class="tr" data-ar="فن تجريدي رقمي" data-en="Abstract Digital Art">فن تجريدي رقمي</h3>
-            <p style="color:#777; font-size: 0.9rem;" class="tr" data-ar="دمج الخيال بالواقع" data-en="Merging imagination with reality">دمج الخيال بالواقع</p>
-        </div>
-    </div>
-</section>
+<section id="process"><div class="wrap">
+  <span class="eyebrow">04 — Process</span>
+  <h2 data-en="How we work">كيف نعمل</h2>
+  <p class="sub" data-en="Four simple steps from idea to delivery.">أربع خطوات بسيطة من الفكرة إلى التسليم.</p>
+  <div class="steps">
+    <div class="step rv"><h3 data-en="Brief">الفكرة</h3><p data-en="Tell us about your project and goals.">أخبرنا عن مشروعك وأهدافك.</p></div>
+    <div class="step rv"><h3 data-en="Concept">المفهوم</h3><p data-en="We sketch directions and share drafts.">نرسم الاتجاهات ونشارك المسودات.</p></div>
+    <div class="step rv"><h3 data-en="Refine">التعديل</h3><p data-en="You review, we polish every pixel.">تراجع ونصقل كل بكسل.</p></div>
+    <div class="step rv"><h3 data-en="Deliver">التسليم</h3><p data-en="Final files in every format you need.">ملفات نهائية بكل الصيغ المطلوبة.</p></div>
+  </div>
+</div></section>
 
-<section style="padding: 120px 10%; text-align: center;">
-    <h2 class="reveal tr" data-ar="لماذا نحن؟" data-en="Why Us?">لماذا نحن؟</h2>
-    <p class="reveal tr" style="max-width: 900px; margin: 40px auto; font-size: 1.2rem; color: #aaa;" 
-       data-ar="لأننا نؤمن أن كل بكسل يهم. نحن لا نقدم مجرد صور، بل نصمم أدوات لنمو مشروعك وزيادة تأثيرك البصري في السوق العالمي."
-       data-en="Because we believe every pixel matters. We don't just provide images; we design tools for your project growth and global visual impact.">
-       لأننا نؤمن أن كل بكسل يهم. نحن لا نقدم مجرد صور، بل نصمم أدوات لنمو مشروعك وزيادة تأثيرك البصري في السوق العالمي.
-    </p>
-    <a href="https://www.instagram.com/mdzm1reall/" target="_blank" class="btn-main tr reveal" data-ar="تواصل مع المصمم" data-en="Contact Designer">تواصل مع المصمم</a>
-</section>
+<section id="faq"><div class="wrap" style="max-width:760px">
+  <span class="eyebrow">05 — FAQ</span>
+  <h2 data-en="Questions">أسئلة شائعة</h2><br>
+  <details class="rv"><summary data-en="How long does a project take?">كم يستغرق المشروع؟</summary><p data-en="Most designs get a first draft within a day or two. Full identities take longer.">أغلب التصاميم تحصل على مسودة أولى خلال يوم أو يومين، والهويات الكاملة تحتاج وقتاً أطول.</p></details>
+  <details class="rv"><summary data-en="How do I order?">كيف أطلب تصميماً؟</summary><p data-en="Send us a message on Instagram with your idea and we'll reply with details.">راسلنا على إنستغرام مع فكرتك وسنرد عليك بالتفاصيل.</p></details>
+  <details class="rv"><summary data-en="Can I request changes?">هل يمكنني طلب تعديلات؟</summary><p data-en="Yes, revisions are part of the process until you're happy.">نعم، التعديلات جزء من العملية حتى ترضى عن النتيجة.</p></details>
+</div></section>
 
-<footer>
-    <img src="New Project (7).jpg" alt="Footer Logo" style="max-height: 60px; margin-bottom: 30px; border-radius: 10px;">
-    <div style="margin-bottom: 30px;">
-        <a href="https://www.instagram.com/mdzm1reall/" style="color:var(--neon-green); text-decoration: none; margin: 0 15px; font-weight: bold;">Instagram</a>
-        <a href="https://www.youtube.com/@MDZM" style="color:var(--neon-green); text-decoration: none; margin: 0 15px; font-weight: bold;">YouTube</a>
-    </div>
-    <p style="color: #444;">© 2025 Photowings. All Rights Reserved. Created by MDZM</p>
-</footer>
+<section id="contact"><div class="wrap"><div class="box rv">
+  <h2 data-en="Ready to stand out?">جاهز لتتصدر المشهد؟</h2>
+  <p data-en="Because every pixel matters. We don't just make images, we design tools that grow your project.">لأننا نؤمن أن كل بكسل يهم. نحن لا نقدم مجرد صور، بل نصمم أدوات لنمو مشروعك وزيادة تأثيرك البصري في السوق العالمي.</p>
+  <div class="cta">
+    <a class="btn" href="https://www.instagram.com/mdzm1reall/" target="_blank" rel="noopener" data-en="Talk to the designer">تواصل مع المصمم</a>
+    <a class="btn ghost" href="https://www.youtube.com/@MDZM" target="_blank" rel="noopener">YouTube</a>
+  </div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">
+  <a href="#home" class="logo"><img src="New Project (7).jpg" alt="Photowings">PHOTOWINGS</a>
+  <nav><a href="https://www.instagram.com/mdzm1reall/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@MDZM" target="_blank" rel="noopener">YouTube</a></nav>
+  <span>© 2026 Photowings. All Rights Reserved. Created by MDZM</span>
+</div></footer>
+
+<div id="lb"><img alt=""></div>
 
 <script>
-    // تغيير اللغة
-    function toggleLang() {
-        const html = document.getElementById('main-html');
-        const isAr = html.dir === 'rtl';
-        html.dir = isAr ? 'ltr' : 'rtl';
-        html.lang = isAr ? 'en' : 'ar';
-        document.querySelector('.lang-toggle').innerText = isAr ? 'العربية' : 'English';
-        
-        document.querySelectorAll('.tr').forEach(el => {
-            el.innerText = isAr ? el.getAttribute('data-en') : el.getAttribute('data-ar');
-        });
-    }
-
-    // انيميشن الظهور
-    function reveal() {
-        var reveals = document.querySelectorAll(".reveal");
-        for (var i = 0; i < reveals.length; i++) {
-            var windowHeight = window.innerHeight;
-            var elementTop = reveals[i].getBoundingClientRect().top;
-            if (elementTop < windowHeight - 120) {
-                reveals[i].classList.add("active");
-            }
-        }
-    }
-    window.addEventListener("scroll", reveal);
-    reveal(); 
+// cursor glow
+addEventListener('pointermove',e=>{document.documentElement.style.setProperty('--x',e.clientX+'px');document.documentElement.style.setProperty('--y',e.clientY+'px')});
+// scroll reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// lightbox
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{const i=c.querySelector('img');lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('on')});
+lb.onclick=()=>lb.classList.remove('on');
+addEventListener('keydown',e=>e.key==='Escape'&&lb.classList.remove('on'));
+// language toggle (AR <-> EN)
+const els=[...document.querySelectorAll('[data-en]')];
+els.forEach(el=>el.dataset.ar=el.innerHTML);
+const btn=document.getElementById('lang');
+function setLang(l){
+  const en=l==='en',h=document.documentElement;
+  h.lang=l;h.dir=en?'ltr':'rtl';
+  els.forEach(el=>el.innerHTML=en?el.dataset.en:el.dataset.ar);
+  btn.textContent=en?'العربية':'English';
+  try{localStorage.setItem('pw-lang',l)}catch(e){}
+}
+btn.onclick=()=>setLang(document.documentElement.lang==='ar'?'en':'ar');
+try{const s=localStorage.getItem('pw-lang');if(s==='en')setLang('en')}catch(e){}
 </script>
-
 </body>
 </html>
